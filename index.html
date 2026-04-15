@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 مسابقة القراءة</title>
+
+<style>
+body {
+    font-family: "Tajawal", sans-serif;
+    background: linear-gradient(135deg,#6fb1fc,#4364f7);
+    margin: 0;
+    color: #333;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 15px 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: white;
+}
+
+button {
+    background: #4364f7;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #2b4bd1;
+}
+
+.timer {
+    font-size: 18px;
+    color: red;
+    font-weight: bold;
+}
+
+.result {
+    font-size: 22px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🏆 مسابقة القراءة</h1>
+
+<div class="container">
+
+<div class="card">
+<h2>📖 النص</h2>
+<p>
+ذهبت سلمى إلى المكتبة لشراء كتاب جديد. أعجبها كتاب عن الحيوانات،
+فقررت شراءه. عندما عادت إلى المنزل، بدأت تقرأه بسعادة.
+</p>
+</div>
+
+<div class="card">
+⏱ الوقت المتبقي: <span id="time">60</span> ثانية
+</div>
+
+<div class="card">
+
+<h3>1) أين ذهبت سلمى؟</h3>
+<input type="radio" name="q1" value="1"> المكتبة<br>
+<input type="radio" name="q1" value="0"> المدرسة<br>
+<input type="radio" name="q1" value="0"> الحديقة<br>
+
+<h3>2) ماذا اشترت؟</h3>
+<input type="radio" name="q2" value="1"> كتاب<br>
+<input type="radio" name="q2" value="0"> لعبة<br>
+
+<h3>3) صح أم خطأ: سلمى حزينة</h3>
+<input type="radio" name="q3" value="0"> صح<br>
+<input type="radio" name="q3" value="1"> خطأ<br>
+
+</div>
+
+<button onclick="finishQuiz()">إنهاء المسابقة</button>
+
+<div id="result" class="card result"></div>
+
+</div>
+
+<script>
+let timeLeft = 60;
+let timer = setInterval(function(){
+    timeLeft--;
+    document.getElementById("time").innerText = timeLeft;
+
+    if(timeLeft <= 0){
+        clearInterval(timer);
+        finishQuiz();
+    }
+},1000);
+
+function finishQuiz(){
+    clearInterval(timer);
+
+    let score = 0;
+
+    let answers = document.querySelectorAll('input[type="radio"]:checked');
+
+    answers.forEach(a => {
+        if(a.value == "1") score++;
+    });
+
+    let result = document.getElementById("result");
+
+    let message = "";
+
+    if(score == 3){
+        message = "🏆 ممتاز! أنت بطل القراءة!";
+    } else if(score == 2){
+        message = "👏 جيد جداً!";
+    } else {
+        message = "📚 حاول مرة أخرى!";
+    }
+
+    result.innerHTML = message + "<br> نتيجتك: " + score + "/3";
+}
+</script>
+
+</body>
+</html>
